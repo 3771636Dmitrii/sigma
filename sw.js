@@ -1,4 +1,4 @@
-const C='sigma-v1';
+const C='sigma-v2';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon.png'];
 const OK=[self.location.origin,'https://fonts.googleapis.com','https://fonts.gstatic.com','https://www.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)));self.skipWaiting()});
