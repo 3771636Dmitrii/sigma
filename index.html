@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Сигма-семейка</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b5d5e">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Сигма">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f5f4;--card:#ffffff;--ink:#142120;--mut:#5a6967;--line:#dfe6e4;--pri:#0b5d5e;--pri2:#dff0ee;--ac:#ffc83d;--red:#cf3e35}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1514;--card:#17201f;--ink:#edf3f2;--mut:#9dadab;--line:#2a3735;--pri:#43b8ad;--pri2:#1b3432;--red:#ff6b61}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--ac);color:#0b3b3b;display:grid;place-items:center;font-weight:900;font-size:24px;flex:none}
+.logo.big{width:84px;height:84px;font-size:52px;border-radius:24px;margin:0 auto}
+header b{font-size:20px;font-weight:900;margin-right:auto;line-height:1.05}
+.mebtn{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;min-height:40px;padding:0 14px 0 8px;display:flex;align-items:center;gap:8px;font-weight:800}
+.dot{width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+main{max-width:760px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-left)) 24px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:30px;line-height:1.05;margin:4px 0 0;font-weight:900}
+h2{font-size:19px;margin:0;font-weight:900}
+.sub{color:var(--mut);margin:0;font-weight:700}
+.card{background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hd h2{margin-right:auto}
+.big{font-size:22px;font-weight:900;line-height:1.15}
+.mut{color:var(--mut);font-size:14px}
+.btn,.pri,.ghost{border-radius:12px;min-height:44px;padding:0 14px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card)}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.ghost{background:transparent}
+.danger{color:var(--red)}
+.link{border:0;background:none;padding:0;color:var(--pri);font-weight:800;text-decoration:underline;font-size:inherit}
+.sm{min-height:36px;padding:0 10px;font-size:14px}
+.list{display:flex;flex-direction:column}
+.it{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.it .tx{flex:1;display:flex;flex-direction:column;gap:3px}
+.it .t{font-weight:800;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mut);font-weight:700}
+.chk{width:30px;height:30px;border-radius:9px;border:2px solid var(--mut);background:none;flex:none;display:grid;place-items:center;padding:0}
+.chk[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.chk svg{width:18px;height:18px}
+.done .t{text-decoration:line-through;color:var(--mut)}
+.who{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--c)}
+.who::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.tag{font-size:12px;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--pri2);color:var(--pri)}
+.tag.must{background:#ffe6e3;color:#b3261e}
+.tag.wait{background:#fff1c7;color:#7a5800}
+.ib{border:0;background:none;min-width:40px;min-height:40px;border-radius:10px;color:var(--mut);display:grid;place-items:center;padding:0}
+.ib svg{width:20px;height:20px}
+form.add{display:flex;gap:8px}
+input,select,textarea{font-size:16px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical}
+.add input{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:38px;padding:0 14px;font-weight:800;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line);text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;width:100%}
+.day:first-child{border-top:0}
+.day .d{font-weight:900;font-size:14px;color:var(--mut);text-transform:capitalize}
+.day.now .d{color:var(--pri)}
+.day .dish{font-weight:800}
+.day .dish.no{color:var(--mut);font-weight:600}
+.wk{display:flex;align-items:center;gap:6px}
+.opt{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:46px;padding:8px 12px;text-align:left;display:flex;align-items:center;gap:8px;overflow:hidden;font-weight:800}
+.opt i{position:absolute;inset:0 auto 0 0;background:var(--pri2);z-index:0}
+.opt span{position:relative;z-index:1}
+.opt .n{margin-left:auto}
+.opt[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+.agd{font-weight:900;font-size:14px;color:var(--mut);margin-top:6px;text-transform:capitalize}
+.agd.now{color:var(--pri)}
+.time{font-weight:900;font-size:14px;width:46px;flex:none;color:var(--pri)}
+.empty{color:var(--mut);font-weight:700;padding:6px 0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:800;color:var(--mut);border-radius:12px;position:relative}
+nav svg{width:24px;height:24px}
+nav button[aria-current=page]{color:var(--pri)}
+nav button[aria-current=page] svg{background:var(--pri2);border-radius:10px;padding:2px;width:40px}
+nav .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--red);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sh{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+@media(min-width:700px){#sheet{align-items:center}.sh{border-radius:22px}}
+.sh label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:800}
+.sh .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sh .sp{flex:1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{flex-direction:row;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:0 12px;min-height:40px;cursor:pointer}
+.pick input{width:18px;height:18px;min-height:0;accent-color:var(--pri)}
+.tgl{flex-direction:row!important;align-items:center;gap:10px!important;min-height:44px}
+.tgl input{width:22px;height:22px;min-height:0;accent-color:var(--pri)}
+.join{max-width:420px;margin:8vh auto 0;text-align:center;display:flex;flex-direction:column;gap:14px}
+.join form{display:flex;flex-direction:column;gap:10px}
+.members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.members button{border:0;border-radius:18px;min-height:96px;background:var(--c);color:#fff;font-size:22px;font-weight:900}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:800;max-width:calc(100% - 32px);text-align:center}
+.code{font-size:18px;font-weight:900;letter-spacing:.02em;background:var(--pri2);padding:10px 12px;border-radius:12px;overflow-wrap:anywhere;user-select:all}
+</style>
+</head>
+<body>
+<header id="hdr" hidden><div class="logo">Σ</div><b>Сигма-семейка</b><button class="mebtn" id="meBtn" data-a="settings"></button></header>
+<main id="main"><p class="sub" style="text-align:center;margin-top:30vh">Загрузка…</p></main>
+<nav id="nav" hidden></nav>
+<div id="sheet" hidden></div>
+<div id="toast" hidden role="status"></div>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,collection,onSnapshot,deleteField,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const CFG={apiKey:"AIzaSyCkIiKf8ZZrV5MDvGPg7xERreeX2KNVMt8A",authDomain:"sigma-semeyka.firebaseapp.com",projectId:"sigma-semeyka",storageBucket:"sigma-semeyka.firebasestorage.app",messagingSenderId:"342035015913",appId:"1:342035015913:web:bdfe75c0192bbd3733a878"};
+const app=initializeApp(CFG);
+let db;
+try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(_){db=initializeFirestore(app,{})}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pk=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(k,n)=>{const d=pk(k);d.setDate(d.getDate()+n);return dk(d)};
+const today=()=>dk(new Date());
+const fmt=(k,o={weekday:'short',day:'numeric',month:'short'})=>pk(k).toLocaleDateString('ru-RU',o);
+const leap=y=>(y%4===0&&y%100!==0)||y%400===0;
+const DEF_M=[['Дима','#3a7bd5'],['Надя','#d9487a'],['Оля','#e07a12'],['Иван','#2e9e63']].map(([n,c])=>({n,c}));
+const COLS=['dinners','wishes','polls','shop','tasks','events'];
+const KINDS={train:'Тренировка',guest:'Гости',bday:'День рождения',invite:'Приглашение на ДР',trip:'Поездка',other:'Событие'};
+const I={
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+  food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/><path d="M2 4v6M4 4v6M3 10v10M22 4c-1.5 1-2 3-2 5h2v11"/></svg>',
+  cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>',
+  task:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.4-9.3C1.3 8.4 3.3 5 6.7 5c2 0 3.5 1.1 4.3 2.4h2C13.8 6.1 15.3 5 17.3 5c3.4 0 5.4 3.4 4.1 6.7C19.5 16.4 12 21 12 21z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/></svg>'
+};
+const TABS=[['today','Сегодня',I.home],['food','Ужины',I.food],['shop','Покупки',I.cart],['tasks','Дела',I.task],['cal','Календарь',I.cal]];
+
+let fid=LS.get('sg_fid'),me=LS.get('sg_me'),fam=null,tab=LS.get('sg_tab')||'today',week=0,tf='mine',cf='all',unsubs=[];
+const D={dinners:{},wishes:[],polls:[],shop:[],tasks:[],events:[]};
+const col=c=>collection(db,'families',fid,c);
+const ref=(c,id)=>doc(db,'families',fid,c,id);
+const members=()=>(fam&&Array.isArray(fam.members)&&fam.members.length?fam.members:DEF_M);
+const mc=n=>esc((members().find(m=>m.n===n)||{c:'#7b8a88'}).c);
+const who=n=>n==='all'||!n?'<span class="who" style="--c:#7b8a88">Вся семья</span>':`<span class="who" style="--c:${mc(n)}">${esc(n)}</span>`;
+const whoList=a=>Array.isArray(a)&&a.length?a.map(who).join(''):who('all');
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},2600)}
+const w=p=>Promise.resolve(p).catch(e=>{console.error(e);toast('Не сохранилось: проверьте интернет')});
+const base=()=>location.origin+location.pathname;
+function wa(text){const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Скопировано')}catch(_){toast('Выделите и скопируйте вручную')}}
+const rnd=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789',b=crypto.getRandomValues(new Uint8Array(n));return[...b].map(x=>a[x%a.length]).join('')};
+
+/* ---------- data ---------- */
+function listen(){unsubs.forEach(u=>u());
+  unsubs=COLS.map(c=>onSnapshot(col(c),s=>{if(c==='dinners'){D.dinners={};s.forEach(d=>{D.dinners[d.id]=d.data()})}else D[c]=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>{console.error(e);toast('Нет доступа к базе')}));
+  unsubs.push(onSnapshot(doc(db,'families',fid),s=>{if(s.exists()){fam=s.data();draw()}},()=>{}))}
+const openTasks=()=>D.tasks.filter(x=>x.kind==='hw'?!x.checked:!x.done);
+function occ(from,to){const out=[];
+  for(const e of D.events){if(!e.date)continue;const keys=[];
+    if(e.repeat==='weekly'){let k=e.date;if(k<from){const diff=Math.round((pk(from)-pk(k))/864e5);k=addD(k,Math.ceil(diff/7)*7)}for(;k<=to;k=addD(k,7))keys.push(k)}
+    else if(e.repeat==='yearly'){const md=e.date.slice(5);for(let y=+from.slice(0,4);y<=+to.slice(0,4);y++){let k=`${y}-${md}`;if(md==='02-29'&&!leap(y))k=`${y}-02-28`;if(k>=from&&k<=to&&k>=e.date.slice(0,4)+'-01-01')keys.push(k)}}
+    else{const end=e.end&&e.end>e.date?e.end:e.date;if(e.date<=to&&end>=from)keys.push(e.date<from?from:e.date)}
+    keys.forEach(k=>out.push({k,e}))}
+  return out.sort((a,b)=>(a.k+(a.e.time||'99')).localeCompare(b.k+(b.e.time||'99')))}
+
+/* ---------- rendering ---------- */
+let rq=0;
+function draw(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
+function render(){
+  const a=document.activeElement,keep=a&&a.id&&$('#main').contains(a)?{id:a.id,v:a.value,s:a.selectionStart}:null;
+  if(!fid){$('#hdr').hidden=true;$('#nav').hidden=true;$('#main').innerHTML=joinView();return}
+  if(!me||!members().some(m=>m.n===me)){$('#hdr').hidden=true;$('#nav').hidden=true;$('#main').innerHTML=whoView();return}
+  $('#hdr').hidden=false;$('#nav').hidden=false;
+  $('#meBtn').innerHTML=`<span class="dot" style="--c:${mc(me)}">${esc(me[0])}</span>${esc(me)}`;
+  const shopN=D.shop.filter(x=>!x.done).length,taskN=openTasks().filter(x=>(x.who===me||x.who==='all')&&x.due&&x.due<=today()).length;
+  $('#nav').innerHTML=TABS.map(([k,l,ic])=>{const b=k==='shop'?shopN:k==='tasks'?taskN:0;return`<button data-a="tab" data-v="${k}" ${tab===k?'aria-current="page"':''}>${ic}${l}${b?`<span class="badge">${b}</span>`:''}</button>`}).join('');
+  const V={today:todayView,food:foodView,shop:shopView,tasks:tasksView,cal:calView}[tab]||todayView;
+  $('#main').innerHTML=V();
+  if(keep){const n=document.getElementById(keep.id);if(n){n.value=keep.v;n.focus();try{n.setSelectionRange(keep.s,keep.s)}catch(_){}}}
+}
+function joinView(){const h=new URLSearchParams(location.hash.slice(1)).get('join')||'';
+  return`<section class="join"><div class="logo big">Σ</div><h1>Сигма-семейка</h1>
+  <p class="sub">Введите семейный код. Его можно взять у того, кто уже в приложении: нажмите на своё имя вверху и найдите «Код семьи».</p>
+  <form id="joinF"><input id="code" name="code" placeholder="sigma-…" value="${esc(h)}" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="pri">Войти</button></form>
+  <p class="mut">Ещё нет семьи? <button class="link" data-a="create">Создать новую</button></p></section>`}
+function whoView(){return`<section class="join"><div class="logo big">Σ</div><h1>Кто вы?</h1><p class="sub">Выберите себя. Потом можно поменять, нажав на имя вверху.</p>
+  <div class="members">${members().map(m=>`<button data-a="me" data-v="${esc(m.n)}" style="--c:${esc(m.c)}">${esc(m.n)}</button>`).join('')}</div></section>`}
+
+function taskRow(x){const t=today(),hw=x.kind==='hw',wait=hw&&x.done&&!x.checked,fin=hw?x.checked:x.done;
+  const due=x.due?`<span${x.due<t&&!fin?' style="color:var(--red)"':''}>${x.due===t?'сегодня':x.due===addD(t,1)?'завтра':fmt(x.due,{day:'numeric',month:'short'})}</span>`:'';
+  const rep=x.repeat==='daily'?'каждый день':x.repeat==='weekly'?'каждую неделю':'';
+  return`<div class="it${fin?' done':''}"><button class="chk" data-a="task-tog" data-id="${esc(x.id)}" aria-pressed="${!!(fin||wait)}" aria-label="Отметить">${fin||wait?I.ok:''}</button>
+  <div class="tx"><span class="t">${esc(x.title)}</span><span class="meta">${who(x.who)}${due}${rep?`<span>${rep}</span>`:''}${x.must?'<span class="tag must">обязательно</span>':''}${hw?'<span class="tag">домашка</span>':''}${wait?`<span class="tag wait">${esc(x.doneBy||'')} сделал(а), ждёт проверки</span>`:''}${hw&&x.checked?`<span>проверил(а) ${esc(x.checkedBy||'')}</span>`:''}</span></div>
+  ${wait?`<button class="pri sm" data-a="task-check" data-id="${esc(x.id)}">Проверено</button>`:''}
+  <button class="ib" data-a="task-edit" data-id="${esc(x.id)}" aria-label="Изменить">${I.edit}</button></div>`}
+function evRow({k,e}){const y=+k.slice(0,4),by=+e.date.slice(0,4),age=e.kind==='bday'&&by>1900&&by<y?y-by:0;
+  return`<div class="it"><span class="time">${esc(e.time||'')}</span><div class="tx"><span class="t">${esc(e.title)}</span>
+  <span class="meta"><span class="tag">${esc(KINDS[e.kind]||'Событие')}</span>${whoList(e.who)}${age?`<span>исполняется ${age}</span>`:''}${e.end&&e.end>e.date?`<span>до ${esc(fmt(e.end,{day:'numeric',month:'short'}))}</span>`:''}${e.place?`<span>${esc(e.place)}</span>`:''}</span>
+  ${e.note?`<span class="mut">${esc(e.note)}</span>`:''}</div><button class="ib" data-a="ev-edit" data-id="${esc(e.id)}" aria-label="Изменить">${I.edit}</button></div>`}
+function pollCard(p){const opts=Array.isArray(p.opts)?p.opts:[],votes=p.votes||{},tot=Object.keys(votes).length,mine=votes[me];
+  return`<div class="card"><div class="hd"><h2>${esc(p.q)}</h2>${p.closed?'<span class="tag">закрыто</span>':''}</div>
+  <span class="meta">${who(p.by)}<span>голосов: ${tot}</span></span>
+  ${opts.map((o,i)=>{const names=Object.entries(votes).filter(([,v])=>v===i).map(([n])=>n),pc=tot?Math.round(names.length/tot*100):0;
+    return`<button class="opt" data-a="vote" data-id="${esc(p.id)}" data-v="${i}" aria-pressed="${mine===i}" ${p.closed?'disabled':''}><i style="width:${pc}%"></i><span>${esc(o)}</span><span class="n mut">${names.map(esc).join(', ')} ${names.length?`· ${names.length}`:''}</span></button>`}).join('')}
+  <div class="hd"><button class="ghost sm" data-a="poll-wa" data-id="${esc(p.id)}">${I.wa} В WhatsApp</button><span style="flex:1"></span><button class="ghost sm" data-a="poll-close" data-id="${esc(p.id)}">${p.closed?'Открыть':'Закрыть'}</button><button class="ghost sm danger" data-a="poll-del" data-id="${esc(p.id)}">Удалить</button></div></div>`}
+
+function todayView(){const t=today(),din=D.dinners[t],h=new Date().getHours();
+  const hi=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+  const mine=openTasks().filter(x=>(x.who===me||x.who==='all')&&x.due&&x.due<=t).sort((a,b)=>(b.must?1:0)-(a.must?1:0));
+  const others=openTasks().filter(x=>x.who!==me&&x.who!=='all'&&x.due&&x.due<=t).length;
+  const ev=occ(t,t),soon=occ(addD(t,1),addD(t,14)).filter(o=>['bday','invite','trip','guest'].includes(o.e.kind));
+  const polls=D.polls.filter(p=>!p.closed),shopN=D.shop.filter(x=>!x.done).length;
+  return`<div><h1>${hi}, ${esc(me)}!</h1><p class="sub" style="text-transform:capitalize">${esc(fmt(t,{weekday:'long',day:'numeric',month:'long'}))}</p></div>
+  <div class="card"><div class="hd"><h2>Ужин сегодня</h2><button class="ghost sm" data-a="din-edit" data-v="${t}">${din?'Изменить':'Выбрать'}</button></div>
+    ${din?`<div class="big">${esc(din.dish)}</div>${din.note?`<span class="mut">${esc(din.note)}</span>`:''}`:'<div class="empty">Пока не решили. Загляните в пожелания во вкладке «Ужины».</div>'}</div>
+  <div class="card"><div class="hd"><h2>Мои дела на сегодня</h2><button class="ghost sm" data-a="task-new">+ Дело</button></div>
+    <div class="list">${mine.length?mine.map(taskRow).join(''):'<div class="empty">Всё сделано. Красота!</div>'}</div>
+    ${others?`<button class="link" data-a="tab" data-v="tasks">Ещё у семьи на сегодня: ${others}</button>`:''}</div>
+  <div class="card"><div class="hd"><h2>Сегодня в календаре</h2><button class="ghost sm" data-a="ev-new">+ Событие</button></div>
+    <div class="list">${ev.length?ev.map(evRow).join(''):'<div class="empty">Ничего не запланировано</div>'}</div></div>
+  ${soon.length?`<div class="card"><h2>Скоро</h2><div class="list">${soon.map(o=>`<div class="it"><span class="time" style="width:auto;min-width:64px">${esc(fmt(o.k,{day:'numeric',month:'short'}))}</span><div class="tx"><span class="t">${esc(o.e.title)}</span><span class="meta"><span class="tag">${esc(KINDS[o.e.kind])}</span>${o.e.place?`<span>${esc(o.e.place)}</span>`:''}</span></div></div>`).join('')}</div></div>`:''}
+  ${polls.map(pollCard).join('')}
+  <button class="card" data-a="tab" data-v="shop" style="border:0;text-align:left"><div class="hd"><h2>Покупки</h2><span class="tag">${shopN?`купить: ${shopN}`:'всё куплено'}</span></div></button>`}
+
+function foodView(){const t=today(),off=(pk(t).getDay()+6)%7,mon=addD(t,-off+week*7),sun=addD(mon,6);
+  const wishes=[...D.wishes].sort((a,b)=>(b.likes||[]).length-(a.likes||[]).length||(b.ts||0)-(a.ts||0));
+  return`<div class="card"><div class="hd"><h2>Меню на неделю</h2><div class="wk"><button class="ib" data-a="week" data-v="-1" aria-label="Прошлая неделя">‹</button><span class="mut" style="font-weight:800">${esc(fmt(mon,{day:'numeric',month:'short'}))} – ${esc(fmt(sun,{day:'numeric',month:'short'}))}</span><button class="ib" data-a="week" data-v="1" aria-label="Следующая неделя">›</button></div></div>
+    <div class="list">${[0,1,2,3,4,5,6].map(i=>{const k=addD(mon,i),d=D.dinners[k];return`<button class="day${k===t?' now':''}" data-a="din-edit" data-v="${k}"><span class="d">${esc(fmt(k,{weekday:'short',day:'numeric'}))}</span><span class="tx"><span class="dish${d?'':' no'}">${d?esc(d.dish):'—'}</span>${d&&d.note?`<span class="mut">${esc(d.note)}</span>`:''}</span><span class="mut">${I.edit}</span></button>`}).join('')}</div></div>
+  <div class="card"><h2>Пожелания на ужин</h2>
+    <form class="add" id="wishF"><input id="wishIn" placeholder="Хочу… (например, блины)" autocomplete="off"><button class="pri">Добавить</button></form>
+    <div class="list">${wishes.length?wishes.map(x=>{const l=x.likes||[],my=l.includes(me);return`<div class="it"><div class="tx"><span class="t">${esc(x.text)}</span><span class="meta">${who(x.by)}${l.length?`<span>нравится: ${l.map(esc).join(', ')}</span>`:''}</span></div>
+      <button class="ib" data-a="wish-like" data-id="${esc(x.id)}" aria-pressed="${my}" aria-label="Нравится" style="color:${my?'#e0457b':'var(--mut)'}">${I.heart}</button>
+      <button class="ghost sm" data-a="wish-menu" data-id="${esc(x.id)}">В меню</button>
+      <button class="ib" data-a="wish-del" data-id="${esc(x.id)}" aria-label="Удалить">${I.x}</button></div>`}).join(''):'<div class="empty">Пожеланий пока нет</div>'}</div></div>
+  <div class="hd"><h2>Голосования</h2><button class="pri sm" data-a="poll-new">+ Голосование</button></div>
+  ${D.polls.length?[...D.polls].sort((a,b)=>(a.closed?1:0)-(b.closed?1:0)||(b.ts||0)-(a.ts||0)).map(pollCard).join(''):'<div class="card"><div class="empty">Создайте голосование: что на ужин в пятницу, куда поехать, какое кино смотреть.</div></div>'}`}
+
+function shopView(){const need=[...D.shop].filter(x=>!x.done).sort((a,b)=>(a.ts||0)-(b.ts||0)),got=D.shop.filter(x=>x.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+  return`<div class="card"><div class="hd"><h2>Купить</h2>${need.length?`<button class="ghost sm" data-a="shop-wa">${I.wa} В WhatsApp</button>`:''}</div>
+    <form class="add" id="shopF"><input id="shopIn" placeholder="Что купить?" autocomplete="off" enterkeyhint="done"><button class="pri">Добавить</button></form>
+    <div class="list">${need.length?need.map(x=>`<div class="it"><button class="chk" data-a="shop-tog" data-id="${esc(x.id)}" aria-pressed="false" aria-label="Куплено"></button><div class="tx"><span class="t">${esc(x.text)}</span><span class="meta">${who(x.by)}</span></div><button class="ib" data-a="shop-del" data-id="${esc(x.id)}" aria-label="Удалить">${I.x}</button></div>`).join(''):'<div class="empty">Список пуст</div>'}</div></div>
+  ${got.length?`<div class="card"><div class="hd"><h2>Куплено</h2><button class="ghost sm" data-a="shop-clear">Очистить</button></div><div class="list">${got.slice(0,30).map(x=>`<div class="it done"><button class="chk" data-a="shop-tog" data-id="${esc(x.id)}" aria-pressed="true" aria-label="Вернуть в список">${I.ok}</button><div class="tx"><span class="t">${esc(x.text)}</span><span class="meta">купил(а) ${who(x.doneBy)}</span></div></div>`).join('')}</div></div>`:''}`}
+
+function tasksView(){const t=today(),f=x=>tf==='all'||(tf==='mine'?(x.who===me||x.who==='all'):x.who===tf);
+  const open=openTasks().filter(f),sortF=(a,b)=>(b.must?1:0)-(a.must?1:0)||(a.due||'').localeCompare(b.due||'');
+  const g=[['Просрочено',open.filter(x=>x.due&&x.due<t)],['Сегодня',open.filter(x=>x.due===t)],['Позже',open.filter(x=>x.due>t)],['Без срока',open.filter(x=>!x.due)]];
+  const done=D.tasks.filter(x=>(x.kind==='hw'?x.checked:x.done)&&f(x)).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).slice(0,15);
+  return`<div class="hd"><h1>Дела</h1><button class="pri" data-a="task-new">+ Дело</button></div>
+  <div class="chips">${[['mine','Мои'],['all','Все'],...members().map(m=>[m.n,m.n])].map(([v,l])=>`<button data-a="tf" data-v="${esc(v)}" aria-pressed="${tf===v}">${esc(l)}</button>`).join('')}</div>
+  ${g.filter(([,l])=>l.length).map(([h,l])=>`<div class="card"><h2>${h}</h2><div class="list">${l.sort(sortF).map(taskRow).join('')}</div></div>`).join('')||'<div class="card"><div class="empty">Открытых дел нет</div></div>'}
+  ${done.length?`<div class="card"><h2>Сделано</h2><div class="list">${done.map(taskRow).join('')}</div></div>`:''}`}
+
+function calView(){const t=today(),list=occ(t,addD(t,60)).filter(o=>cf==='all'||!Array.isArray(o.e.who)||!o.e.who.length||o.e.who.includes(cf));
+  let last='',html='';for(const o of list){if(o.k!==last){if(last)html+='</div></div>';html+=`<div class="card"><div class="agd${o.k===t?' now':''}">${o.k===t?'Сегодня, ':''}${esc(fmt(o.k,{weekday:'long',day:'numeric',month:'long'}))}</div><div class="list">`;last=o.k}html+=evRow(o)}
+  if(last)html+='</div></div>';
+  return`<div class="hd"><h1>Календарь</h1><button class="pri" data-a="ev-new">+ Событие</button></div>
+  <div class="chips">${[['all','Все'],...members().map(m=>[m.n,m.n])].map(([v,l])=>`<button data-a="cf" data-v="${esc(v)}" aria-pressed="${cf===v}">${esc(l)}</button>`).join('')}</div>
+  ${html||'<div class="card"><div class="empty">На ближайшие два месяца ничего нет. Добавьте тренировки, гостей, дни рождения и поездки.</div></div>'}
+  <p class="mut">Показаны ближайшие 60 дней.</p>`}
+
+/* ---------- sheets ---------- */
+function closeSheet(){$('#sheet').hidden=true;$('#sheet').innerHTML=''}
+function sheet(title,body,onsave,ondel){const s=$('#sheet');
+  s.innerHTML=`<form class="sh" id="shF"><h2>${title}</h2>${body}<div class="row">${ondel?'<button type="button" class="ghost danger" id="shDel">Удалить</button>':''}<span class="sp"></span><button type="button" class="ghost" id="shX">Отмена</button><button class="pri">Сохранить</button></div></form>`;
+  s.hidden=false;const f=$('#shF');
+  f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));v.whoArr=[...f.querySelectorAll('[name=whoM]:checked')].map(i=>i.value);if(onsave(v,f)!==false)closeSheet()};
+  $('#shX').onclick=closeSheet;if(ondel)$('#shDel').onclick=()=>{ondel();closeSheet()};
+  const first=f.querySelector('input:not([type=checkbox]),textarea');if(first&&!('ontouchstart' in window))setTimeout(()=>first.focus(),50);return f}
+const opt=(v,l,cur)=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(l)}</option>`;
+const whoSel=cur=>`<select name="who">${opt('all','Вся семья',cur)}${members().map(m=>opt(m.n,m.n,cur)).join('')}</select>`;
+
+function dinSheet(k){const d=D.dinners[k]||{},past=[...new Set(Object.values(D.dinners).map(x=>x.dish).filter(Boolean))];
+  sheet(`Ужин: ${esc(fmt(k,{weekday:'long',day:'numeric',month:'long'}))}`,`<label>Блюдо<input name="dish" list="dishes" value="${esc(d.dish||'')}" placeholder="Например, паста с курицей" autocomplete="off"></label><datalist id="dishes">${past.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+    <label>Заметка<input name="note" value="${esc(d.note||'')}" placeholder="Кто готовит, что докупить" autocomplete="off"></label>`,
+    v=>{const dish=v.dish.trim();if(!dish){if(d.dish)w(deleteDoc(ref('dinners',k)));return}w(setDoc(ref('dinners',k),{dish,note:v.note.trim(),by:me,ts:Date.now()}))},
+    d.dish?()=>w(deleteDoc(ref('dinners',k))):null)}
+function taskSheet(x){const n=!x;x=x||{who:me,due:today(),kind:'task',repeat:'none',must:false};
+  sheet(n?'Новое дело':'Изменить дело',`<label>Что сделать<input name="title" value="${esc(x.title||'')}" required autocomplete="off" placeholder="Например, вынести мусор"></label>
+    <div class="two"><label>Кто${whoSel(x.who)}</label><label>Когда<input type="date" name="due" value="${esc(x.due||'')}"></label></div>
+    <div class="two"><label>Тип<select name="kind">${opt('task','Дело',x.kind)}${opt('hw','Домашнее задание',x.kind)}</select></label><label>Повтор<select name="repeat">${opt('none','Не повторять',x.repeat)}${opt('daily','Каждый день',x.repeat)}${opt('weekly','Каждую неделю',x.repeat)}</select></label></div>
+    <label class="tgl"><input type="checkbox" name="must" ${x.must?'checked':''}> Обязательно</label>
+    <p class="mut" style="margin:0">Домашнее задание: ребёнок отмечает «сделал», а взрослый нажимает «Проверено».</p>`,
+    v=>{const data={title:v.title.trim(),who:v.who,due:v.due||'',kind:v.kind,repeat:v.repeat,must:!!v.must};if(!data.title)return false;
+      if(n)w(addDoc(col('tasks'),{...data,done:false,checked:false,by:me,ts:Date.now()}));else w(updateDoc(ref('tasks',x.id),data))},
+    n?null:()=>w(deleteDoc(ref('tasks',x.id))))}
+function evSheet(e){const n=!e;e=e||{kind:'other',date:today(),repeat:'none',who:[]};const ws=Array.isArray(e.who)?e.who:[];
+  const f=sheet(n?'Новое событие':'Изменить событие',`<label>Название<input name="title" value="${esc(e.title||'')}" required autocomplete="off" placeholder="Например, футбол у Ивана"></label>
+    <div class="two"><label>Тип<select name="kind" id="evKind">${Object.entries(KINDS).map(([k,l])=>opt(k,l,e.kind)).join('')}</select></label><label>Повтор<select name="repeat" id="evRep">${opt('none','Один раз',e.repeat)}${opt('weekly','Каждую неделю',e.repeat)}${opt('yearly','Каждый год',e.repeat)}</select></label></div>
+    <div class="two"><label>Дата<input type="date" name="date" value="${esc(e.date||'')}" required></label><label>Время<input type="time" name="time" value="${esc(e.time||'')}"></label></div>
+    <label>До (для поездок)<input type="date" name="end" value="${esc(e.end||'')}"></label>
+    <div><div style="font-size:14px;font-weight:800;margin-bottom:6px">Кого касается (пусто — всей семьи)</div><div class="pick">${members().map(m=>`<label><input type="checkbox" name="whoM" value="${esc(m.n)}" ${ws.includes(m.n)?'checked':''}>${esc(m.n)}</label>`).join('')}</div></div>
+    <label>Где<input name="place" value="${esc(e.place||'')}" autocomplete="off" placeholder="Адрес или место"></label>
+    <label>Заметка<input name="note" value="${esc(e.note||'')}" autocomplete="off" placeholder="Что взять, что подарить"></label>
+    <p class="mut" style="margin:0">Для дня рождения укажите настоящую дату с годом, и приложение посчитает, сколько исполняется.</p>`,
+    v=>{const data={title:v.title.trim(),kind:v.kind,repeat:v.repeat,date:v.date,time:v.time||'',end:v.end||'',who:v.whoArr,place:v.place.trim(),note:v.note.trim()};if(!data.title||!data.date)return false;
+      if(n)w(addDoc(col('events'),{...data,by:me,ts:Date.now()}));else w(updateDoc(ref('events',e.id),data))},
+    n?null:()=>w(deleteDoc(ref('events',e.id))));
+  f.querySelector('#evKind').onchange=ev=>{const k=ev.target.value,r=f.querySelector('#evRep');if(k==='train')r.value='weekly';else if(k==='bday')r.value='yearly';else if(r.value!=='none'&&n)r.value='none'}}
+function pollSheet(){sheet('Новое голосование',`<label>Вопрос<input name="q" required autocomplete="off" placeholder="Что готовим в пятницу?"></label>
+  <label>Варианты, каждый с новой строки<textarea name="opts" rows="5" required placeholder="Пицца&#10;Суши&#10;Шашлык"></textarea></label>`,
+  v=>{const opts=v.opts.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,10);if(!v.q.trim()||opts.length<2){toast('Нужно минимум два варианта');return false}
+    w(addDoc(col('polls'),{q:v.q.trim(),opts,votes:{},by:me,ts:Date.now(),closed:false}))})}
+function wishMenuSheet(x){const t=today();sheet(`«${esc(x.text)}» в меню`,`<label>На какой день<select name="day">${[0,1,2,3,4,5,6,7].map(i=>{const k=addD(t,i),d=D.dinners[k];return opt(k,`${fmt(k,{weekday:'short',day:'numeric',month:'short'})}${d?' (сейчас: '+d.dish+')':''}`,'')}).join('')}</select></label>`,
+  v=>{w(setDoc(ref('dinners',v.day),{dish:x.text,note:`пожелание: ${x.by||''}`,by:me,ts:Date.now()}));w(deleteDoc(ref('wishes',x.id)));toast('Добавлено в меню')})}
+function settingsSheet(){const s=$('#sheet'),link=`${base()}#join=${fid}`;
+  s.innerHTML=`<div class="sh"><h2>Настройки</h2>
+    <div><div style="font-size:14px;font-weight:800;margin-bottom:6px">Кто вы</div><div class="chips" style="flex-wrap:wrap">${members().map(m=>`<button data-a="me" data-v="${esc(m.n)}" aria-pressed="${m.n===me}">${esc(m.n)}</button>`).join('')}</div></div>
+    <div><div style="font-size:14px;font-weight:800;margin-bottom:6px">Код семьи</div><div class="code">${esc(fid)}</div></div>
+    <div class="row"><button class="btn" data-a="copy-code">Скопировать код</button><button class="btn" data-a="copy-link">Скопировать ссылку-приглашение</button><button class="btn" data-a="invite-wa">${I.wa} Пригласить</button></div>
+    <p class="mut" style="margin:0">Код открывает доступ к данным семьи, поэтому отправляйте его только своим. Чтобы поставить приложение на телефон: iPhone — «Поделиться» → «На экран Домой»; Android — меню ⋮ → «Добавить на главный экран».</p>
+    <div class="row"><button class="ghost danger" data-a="leave">Выйти на этом устройстве</button><span class="sp"></span><button class="pri" data-a="close">Готово</button></div></div>`;
+  s.hidden=false}
+
+/* ---------- actions ---------- */
+async function joinFam(code){code=code.trim().toLowerCase().replace(/\s+/g,'');if(!/^sigma-[a-z0-9-]{20,}$/.test(code)){toast('Код выглядит неверно');return}
+  try{const s=await getDoc(doc(db,'families',code));if(!s.exists()){toast('Семья с таким кодом не найдена');return}
+    fid=code;fam=s.data();LS.set('sg_fid',fid);history.replaceState(null,'',base());listen();render()}catch(e){console.error(e);toast('Нет связи. Проверьте интернет')}}
+async function createFam(){const code=`sigma-${rnd(5)}-${rnd(5)}-${rnd(5)}-${rnd(5)}`;
+  try{await setDoc(doc(db,'families',code),{name:'Сигма-семейка',members:DEF_M,created:serverTimestamp()});fid=code;fam={members:DEF_M};LS.set('sg_fid',fid);listen();render();toast('Семья создана')}catch(e){console.error(e);toast('Не получилось создать. Проверьте интернет')}}
+const find=(c,id)=>D[c].find(x=>x.id===id);
+const ACT={
+  tab:v=>{tab=v;LS.set('sg_tab',v);render();scrollTo(0,0)},
+  create:()=>createFam(),
+  me:v=>{me=v;LS.set('sg_me',v);closeSheet();render()},
+  settings:()=>settingsSheet(),close:()=>closeSheet(),
+  'copy-code':()=>copy(fid),'copy-link':()=>copy(`${base()}#join=${fid}`),
+  'invite-wa':()=>wa(`Наше семейное приложение «Сигма-семейка»: ${base()}#join=${fid}\nЕсли попросит код: ${fid}`),
+  leave:()=>{LS.set('sg_fid',null);LS.set('sg_me',null);fid=null;me=null;unsubs.forEach(u=>u());unsubs=[];closeSheet();render()},
+  week:v=>{week+=+v;render()},
+  tf:v=>{tf=v;render()},cf:v=>{cf=v;render()},
+  'din-edit':v=>dinSheet(v),
+  'task-new':()=>taskSheet(),'task-edit':(v,id)=>{const x=find('tasks',id);if(x)taskSheet(x)},
+  'ev-new':()=>evSheet(),'ev-edit':(v,id)=>{const x=find('events',id);if(x)evSheet(x)},
+  'poll-new':()=>pollSheet(),
+  'task-tog':(v,id)=>{const x=find('tasks',id);if(!x)return;
+    if(x.kind!=='hw'&&x.repeat&&x.repeat!=='none'){const step=x.repeat==='daily'?1:7,t=today();let nx=addD(x.due||t,step);while(nx<=t)nx=addD(nx,step);
+      w(updateDoc(ref('tasks',id),{due:nx,lastDone:t,lastBy:me}));toast(`Готово! Следующий раз: ${fmt(nx,{weekday:'short',day:'numeric',month:'short'})}`);return}
+    if(x.kind==='hw'&&x.checked){w(updateDoc(ref('tasks',id),{checked:false}));return}
+    const d=!x.done;w(updateDoc(ref('tasks',id),{done:d,doneBy:d?me:'',doneAt:d?Date.now():0,checked:false}))},
+  'task-check':(v,id)=>{w(updateDoc(ref('tasks',id),{checked:true,checkedBy:me,doneAt:Date.now()}));toast('Проверено')},
+  'shop-tog':(v,id)=>{const x=find('shop',id);if(x)w(updateDoc(ref('shop',id),{done:!x.done,doneBy:me,doneAt:Date.now()}))},
+  'shop-del':(v,id)=>w(deleteDoc(ref('shop',id))),
+  'shop-clear':()=>{D.shop.filter(x=>x.done).forEach(x=>w(deleteDoc(ref('shop',x.id))))},
+  'shop-wa':()=>wa('Купить:\n'+D.shop.filter(x=>!x.done).sort((a,b)=>(a.ts||0)-(b.ts||0)).map(x=>'• '+x.text).join('\n')),
+  'wish-like':(v,id)=>{const x=find('wishes',id);if(!x)return;const l=new Set(x.likes||[]);l.has(me)?l.delete(me):l.add(me);w(updateDoc(ref('wishes',id),{likes:[...l]}))},
+  'wish-del':(v,id)=>w(deleteDoc(ref('wishes',id))),
+  'wish-menu':(v,id)=>{const x=find('wishes',id);if(x)wishMenuSheet(x)},
+  vote:(v,id)=>{const p=find('polls',id);if(!p||p.closed)return;const i=+v,cur=(p.votes||{})[me];w(updateDoc(ref('polls',id),{['votes.'+me]:cur===i?deleteField():i}))},
+  'poll-close':(v,id)=>{const p=find('polls',id);if(p)w(updateDoc(ref('polls',id),{closed:!p.closed}))},
+  'poll-del':(v,id)=>w(deleteDoc(ref('polls',id))),
+  'poll-wa':(v,id)=>{const p=find('polls',id);if(p)wa(`Голосование в Сигма-семейке: ${p.q}\n${(p.opts||[]).map((o,i)=>`${i+1}) ${o}`).join('\n')}\nГолосуем в приложении: ${base()}`)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(f){e.preventDefault();f(b.dataset.v,b.dataset.id)}});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+document.addEventListener('submit',e=>{const f=e.target;
+  if(f.id==='joinF'){e.preventDefault();joinFam(f.code.value)}
+  else if(f.id==='shopF'){e.preventDefault();const i=$('#shopIn'),t=i.value.trim();if(!t)return;i.value='';t.split(/\s*,\s*/).filter(Boolean).forEach((s,j)=>w(addDoc(col('shop'),{text:s,by:me,done:false,ts:Date.now()+j})))}
+  else if(f.id==='wishF'){e.preventDefault();const i=$('#wishIn'),t=i.value.trim();if(!t)return;i.value='';w(addDoc(col('wishes'),{text:t,by:me,likes:[],ts:Date.now()}))}});
+
+/* ---------- start ---------- */
+const hashCode=new URLSearchParams(location.hash.slice(1)).get('join');
+if(hashCode&&hashCode!==fid){fid=null;render();joinFam(hashCode)}
+else{if(fid)listen();render()}
+setInterval(()=>{if(fid&&me)draw()},60000);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
